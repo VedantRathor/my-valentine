@@ -1,68 +1,98 @@
-body {
-  margin: 0;
-  background: linear-gradient(135deg, #ff9eb5, #ff5f8f);
-  font-family: "Poppins", sans-serif;
+/* Background with red overlay + zoom animation */
+.bg-container {
   height: 100vh;
-  overflow: hidden;
-}
-
-.container {
-  height: 100vh;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: zoomIn 20s infinite alternate ease-in-out;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
-.card {
-  background: white;
-  padding: 40px;
+.bg-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 0, 70, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+@keyframes zoomIn {
+  from {
+    background-size: 105%;
+  }
+  to {
+    background-size: 125%;
+  }
+}
+
+/* Question Card */
+.question-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 35px 40px;
   border-radius: 20px;
-  box-shadow: 0px 0px 30px rgba(255, 0, 100, 0.3);
+  backdrop-filter: blur(8px);
   text-align: center;
-  width: 400px;
+  box-shadow: 0 0 25px rgba(255, 0, 90, 0.4);
+  width: 420px;
 }
 
 .title {
+  color: #d1005a;
   font-size: 28px;
   margin-bottom: 20px;
-  color: #d1005a;
+  font-weight: 700;
 }
 
+/* Buttons */
 .buttons {
   display: flex;
-  justify-content: space-around;
-  margin-top: 20px;
+  justify-content: space-between;
+  margin-top: 10px;
 }
 
 .yes,
 .no {
   border: none;
-  padding: 12px 25px;
+  padding: 12px 30px;
   font-size: 18px;
   border-radius: 30px;
   cursor: pointer;
   color: white;
+  font-weight: 600;
 }
 
 .yes {
   background: #ff2e6e;
+  box-shadow: 0 4px 12px rgba(255, 0, 80, 0.5);
 }
 
 .no {
-  background: #444;
+  background: #333;
   position: relative;
 }
 
+/* Funny warning text */
 .warning {
   margin-top: 20px;
-  font-size: 14px;
   color: #ff0033;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 700;
 }
 
+/* Accepted Screen */
 .love-screen {
   text-align: center;
   color: white;
+  z-index: 2;
+  position: relative;
 }
 
 .heart {
@@ -73,4 +103,33 @@ body {
   margin-top: 20px;
   font-size: 24px;
   max-width: 500px;
+  padding: 0 20px;
+}
+
+/* 📱 Mobile Fix */
+@media (max-width: 600px) {
+  .bg-container {
+    background-position: center top; /* shift image up */
+    background-size: cover;
+  }
+
+  .question-card {
+    margin-top: 180px; /* push card DOWN */
+    width: 90%;
+    padding: 25px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .yes,
+  .no {
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+
+  .warning {
+    font-size: 14px;
+  }
 }
